@@ -6,473 +6,121 @@
     <title>Sure — Islamic Prayer &amp; Qur'an App</title>
     <meta name="description" content="Sure is a beautiful Islamic companion app: accurate prayer times, the full Qur'an with translations, Qibla compass, sharable verse cards, and gentle reminders.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-green: #2ecc71;
-            --primary-green-dark: #27ae60;
-            --primary-gold: #f1c40f;
-            --dark-bg: #0a0a12;
-            --dark-bg-2: #11111c;
-            --card-bg: #1e1e2e;
-            --card-bg-2: #262638;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
-            --text-tertiary: #6a6a7a;
-            --border: #1a1a2e;
+            --bg-base:      #07070d;
+            --bg-elevated:  #0f0f1a;
+            --bg-card:      #14142a;
+            --bg-card-2:    #1c1c33;
+            --gold:         #f0b73b;
+            --gold-bright:  #ffc94d;
+            --green:        #34d27a;
+            --green-deep:   #22a866;
+            --text-100:     #ffffff;
+            --text-70:      #c8c8d4;
+            --text-50:      #8b8b9c;
+            --text-30:      #5a5a6d;
+            --border:       #1a1a2a;
+            --serif:        'Playfair Display', Georgia, serif;
+            --sans:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--dark-bg);
-            color: var(--text-primary);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
+        body { font-family: var(--sans); background: var(--bg-base); color: var(--text-100); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         a { color: inherit; text-decoration: none; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+        .brand { display: inline-flex; align-items: center; gap: 10px; transition: opacity .2s; }
+        .brand:hover { opacity: 0.85; }
+        .brand-mark { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--bg-base); border-radius: 9px; font-size: 19px; font-weight: 600; box-shadow: 0 6px 18px rgba(240, 183, 59, 0.32); }
+        .brand-name { font-family: var(--serif); font-weight: 600; font-size: 24px; color: var(--gold); letter-spacing: 0.01em; }
 
-        /* ===== Top Nav ===== */
-        nav {
-            position: sticky;
-            top: 0;
-            backdrop-filter: blur(20px);
-            background: rgba(10, 10, 18, 0.78);
-            border-bottom: 1px solid var(--border);
-            padding: 16px 0;
-            z-index: 100;
-        }
+        nav { position: sticky; top: 0; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); background: rgba(7, 7, 13, 0.78); border-bottom: 1px solid var(--border); padding: 14px 0; z-index: 100; }
+        nav .row { display: flex; align-items: center; justify-content: space-between; }
+        nav .links a { margin-left: 24px; color: var(--text-70); font-size: 14px; font-weight: 500; transition: color .2s; }
+        nav .links a:hover { color: var(--gold); }
+        @media (max-width: 700px) { nav .links { display: none; } }
 
-        nav .row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+        .hero { position: relative; padding: 110px 0 90px; text-align: center; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -160px; left: 50%; transform: translateX(-50%); width: 900px; height: 900px; background: radial-gradient(circle at 50% 50%, rgba(240, 183, 59, 0.14), transparent 55%), radial-gradient(circle at 30% 70%, rgba(52, 210, 122, 0.08), transparent 60%); pointer-events: none; }
+        .hero-icon { position: relative; width: 132px; height: 132px; margin: 0 auto 32px; background: linear-gradient(160deg, #0b0b16 0%, #16162b 100%); border-radius: 32px; display: flex; align-items: center; justify-content: center; font-size: 64px; color: var(--gold-bright); box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04), inset 0 0 0 1px rgba(240,183,59,0.18), 0 0 60px rgba(240,183,59,0.16); }
+        .hero h1 { font-family: var(--serif); font-weight: 600; font-size: 64px; color: var(--gold); margin-bottom: 16px; letter-spacing: -0.01em; position: relative; }
+        .hero .tagline { font-size: 20px; color: var(--text-70); max-width: 600px; margin: 0 auto 38px; position: relative; font-weight: 400; }
+        .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+        .btn-primary, .btn-secondary { display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: 14px; font-weight: 600; font-size: 15.5px; transition: transform .15s ease, box-shadow .2s ease, background .2s; cursor: pointer; border: none; font-family: var(--sans); }
+        .btn-primary { background: linear-gradient(135deg, var(--green), var(--green-deep)); color: #fff; box-shadow: 0 14px 32px rgba(52, 210, 122, 0.32); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(52, 210, 122, 0.4); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.06); color: var(--text-100); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+        .hero .meta { margin-top: 30px; color: var(--text-30); font-size: 13px; position: relative; }
+        @media (max-width: 700px) { .hero { padding: 70px 0 60px; } .hero h1 { font-size: 44px; } .hero .tagline { font-size: 17px; } .hero-icon { width: 112px; height: 112px; font-size: 54px; } }
 
-        nav .logo {
-            font-family: 'Georgia', serif;
-            font-size: 26px;
-            color: var(--primary-gold);
-        }
+        section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .eyebrow { display: inline-block; color: var(--green); font-size: 12.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; }
+        .section-header h2 { font-family: var(--serif); font-weight: 600; font-size: 42px; color: var(--text-100); margin-bottom: 14px; letter-spacing: -0.02em; }
+        .section-header p { color: var(--text-70); max-width: 620px; margin: 0 auto; font-size: 17px; }
 
-        nav .links a {
-            margin-left: 22px;
-            color: var(--text-secondary);
-            font-size: 14px;
-            font-weight: 500;
-            transition: color .2s;
-        }
-        nav .links a:hover { color: var(--primary-gold); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+        .feature-card { background: linear-gradient(160deg, var(--bg-card), var(--bg-card-2)); padding: 32px 28px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.04); transition: transform .25s, border-color .25s, box-shadow .25s; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 0%, rgba(52,210,122,0.08), transparent 50%); pointer-events: none; opacity: 0; transition: opacity .25s; }
+        .feature-card:hover { transform: translateY(-4px); border-color: rgba(52,210,122,0.22); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7); }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-card .ic { width: 52px; height: 52px; border-radius: 14px; background: rgba(52, 210, 122, 0.12); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 18px; position: relative; }
+        .feature-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text-100); position: relative; }
+        .feature-card p { color: var(--text-50); font-size: 14.5px; line-height: 1.7; position: relative; }
 
-        @media (max-width: 700px) {
-            nav .links { display: none; }
-        }
-
-        /* ===== Hero ===== */
-        .hero {
-            position: relative;
-            padding: 90px 0 70px;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -200px; left: 50%;
-            transform: translateX(-50%);
-            width: 800px; height: 800px;
-            background: radial-gradient(circle, rgba(46,204,113,0.18) 0%, rgba(46,204,113,0) 65%);
-            pointer-events: none;
-        }
-
-        .hero-icon {
-            position: relative;
-            width: 124px;
-            height: 124px;
-            background: linear-gradient(135deg, #0a0a12 0%, #1a1a2a 100%);
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 28px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(241,196,15,0.2);
-            font-size: 60px;
-        }
-
-        .hero h1 {
-            font-family: 'Georgia', serif;
-            font-size: 56px;
-            color: var(--primary-gold);
-            margin-bottom: 14px;
-            letter-spacing: -0.02em;
-            position: relative;
-        }
-
-        .hero .tagline {
-            font-size: 20px;
-            color: var(--text-secondary);
-            max-width: 580px;
-            margin: 0 auto 36px;
-            position: relative;
-        }
-
-        .hero .cta-row {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-            flex-wrap: wrap;
-            position: relative;
-        }
-
-        .btn-primary,
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 28px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 16px;
-            transition: transform .15s ease, box-shadow .15s ease, background .15s;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
-            color: #fff;
-            box-shadow: 0 12px 28px rgba(46,204,113,0.35);
-        }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(46,204,113,0.45); }
-
-        .btn-secondary {
-            background: rgba(255,255,255,0.06);
-            color: var(--text-primary);
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
-
-        .hero .meta {
-            margin-top: 28px;
-            color: var(--text-tertiary);
-            font-size: 13px;
-            position: relative;
-        }
-
-        @media (max-width: 700px) {
-            .hero { padding: 60px 0 50px; }
-            .hero h1 { font-size: 38px; }
-            .hero .tagline { font-size: 17px; }
-        }
-
-        /* ===== Sections ===== */
-        section {
-            padding: 80px 0;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 52px;
-        }
-
-        .section-eyebrow {
-            display: inline-block;
-            color: var(--primary-green);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .section-header h2 {
-            font-family: 'Georgia', serif;
-            font-size: 38px;
-            color: var(--text-primary);
-            margin-bottom: 12px;
-            letter-spacing: -0.02em;
-        }
-
-        .section-header p {
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-            font-size: 17px;
-        }
-
-        /* ===== Features Grid ===== */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            padding: 28px 24px;
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.04);
-            transition: transform .2s, border-color .2s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(46,204,113,0.25);
-        }
-
-        .feature-card .ic {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: rgba(46,204,113,0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            margin-bottom: 16px;
-        }
-
-        .feature-card h3 {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--text-primary);
-        }
-
-        .feature-card p {
-            color: var(--text-secondary);
-            font-size: 14.5px;
-            line-height: 1.65;
-        }
-
-        /* ===== Story Sections (alternating) ===== */
-        .story {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
+        .story { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
         .story.reverse .story-text { order: 2; }
         .story.reverse .story-visual { order: 1; }
+        .story-text .eyebrow { margin-bottom: 16px; }
+        .story-text h3 { font-family: var(--serif); font-weight: 600; font-size: 36px; margin-bottom: 18px; letter-spacing: -0.02em; }
+        .story-text p { color: var(--text-70); font-size: 16.5px; line-height: 1.78; margin-bottom: 14px; }
+        .story-text ul { margin-top: 22px; list-style: none; }
+        .story-text ul li { color: var(--text-70); padding: 7px 0 7px 30px; position: relative; font-size: 15px; }
+        .story-text ul li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; font-size: 16px; }
+        .story-visual { background: linear-gradient(160deg, var(--bg-card), var(--bg-card-2)); border-radius: 28px; padding: 50px; min-height: 360px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.04); position: relative; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,0.6); }
+        .story-visual::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(52,210,122,0.14), transparent 60%); pointer-events: none; }
+        .story-visual .big-icon { font-size: 110px; position: relative; color: var(--gold-bright); text-shadow: 0 0 60px rgba(240,183,59,0.4); }
+        @media (max-width: 800px) { .story { grid-template-columns: 1fr; gap: 36px; } .story.reverse .story-text { order: 1; } .story.reverse .story-visual { order: 2; } .story-text h3 { font-size: 28px; } section { padding: 70px 0; } .section-header h2 { font-size: 32px; } }
 
-        .story-text .eyebrow {
-            color: var(--primary-green);
-            font-size: 12.5px;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-        }
+        .premium { background: linear-gradient(160deg, #1a1428 0%, #110c1c 100%); border-radius: 28px; padding: 72px 56px; text-align: center; border: 1px solid rgba(240,183,59,0.22); position: relative; overflow: hidden; box-shadow: 0 40px 100px -30px rgba(240,183,59,0.18); }
+        .premium::before { content: ''; position: absolute; top: -40%; right: -20%; width: 70%; height: 200%; background: radial-gradient(circle, rgba(240,183,59,0.14), transparent 60%); pointer-events: none; }
+        .premium::after { content: ''; position: absolute; bottom: -30%; left: -10%; width: 50%; height: 150%; background: radial-gradient(circle, rgba(52,210,122,0.06), transparent 60%); pointer-events: none; }
+        .premium .crown { font-size: 50px; margin-bottom: 20px; position: relative; display: inline-block; filter: drop-shadow(0 0 24px rgba(240,183,59,0.5)); }
+        .premium h3 { font-family: var(--serif); font-weight: 600; font-size: 38px; color: var(--gold); margin-bottom: 16px; position: relative; letter-spacing: -0.01em; }
+        .premium > p { color: var(--text-70); max-width: 600px; margin: 0 auto 30px; font-size: 16.5px; position: relative; }
+        .perks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; position: relative; }
+        .perk-pill { background: rgba(240,183,59,0.1); color: var(--gold-bright); padding: 9px 18px; border-radius: 22px; font-size: 13.5px; font-weight: 500; border: 1px solid rgba(240,183,59,0.22); }
+        .premium .small { margin-top: 28px; color: var(--text-30); font-size: 12.5px; position: relative; line-height: 1.8; }
+        .premium .small a { color: var(--green); }
+        @media (max-width: 700px) { .premium { padding: 48px 26px; } .premium h3 { font-size: 28px; } }
 
-        .story-text h3 {
-            font-family: 'Georgia', serif;
-            font-size: 34px;
-            margin-bottom: 16px;
-            letter-spacing: -0.01em;
-        }
+        .cta-block { text-align: center; padding: 100px 0 110px; position: relative; overflow: hidden; }
+        .cta-block::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(240,183,59,0.08), transparent 60%); pointer-events: none; }
+        .cta-block h2 { font-family: var(--serif); font-weight: 600; font-size: 44px; color: var(--gold); margin-bottom: 16px; position: relative; letter-spacing: -0.02em; }
+        .cta-block p { color: var(--text-70); font-size: 17px; margin-bottom: 34px; position: relative; }
 
-        .story-text p {
-            color: var(--text-secondary);
-            font-size: 16px;
-            line-height: 1.75;
-            margin-bottom: 14px;
-        }
-
-        .story-text ul {
-            margin-top: 18px;
-            list-style: none;
-        }
-        .story-text ul li {
-            color: var(--text-secondary);
-            padding: 6px 0 6px 28px;
-            position: relative;
-            font-size: 15px;
-        }
-        .story-text ul li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--primary-green);
-            font-weight: 700;
-        }
-
-        .story-visual {
-            background: linear-gradient(135deg, var(--card-bg), var(--card-bg-2));
-            border-radius: 24px;
-            padding: 40px;
-            min-height: 320px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255,255,255,0.04);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .story-visual::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 30% 20%, rgba(46,204,113,0.12), transparent 60%);
-            pointer-events: none;
-        }
-
-        .story-visual .big-icon {
-            font-size: 100px;
-            position: relative;
-        }
-
-        @media (max-width: 800px) {
-            .story { grid-template-columns: 1fr; gap: 30px; }
-            .story.reverse .story-text { order: 1; }
-            .story.reverse .story-visual { order: 2; }
-            .story-text h3 { font-size: 26px; }
-            section { padding: 60px 0; }
-        }
-
-        /* ===== Premium Block ===== */
-        .premium {
-            background: linear-gradient(135deg, #1a1a2e 0%, #11111c 100%);
-            border-radius: 24px;
-            padding: 60px 50px;
-            text-align: center;
-            border: 1px solid rgba(241,196,15,0.18);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .premium::before {
-            content: '';
-            position: absolute;
-            top: -50%; right: -20%;
-            width: 60%; height: 200%;
-            background: radial-gradient(circle, rgba(241,196,15,0.1), transparent 60%);
-            pointer-events: none;
-        }
-
-        .premium .crown {
-            font-size: 48px;
-            margin-bottom: 18px;
-            position: relative;
-        }
-
-        .premium h3 {
-            font-family: 'Georgia', serif;
-            font-size: 34px;
-            color: var(--primary-gold);
-            margin-bottom: 14px;
-            position: relative;
-        }
-
-        .premium p {
-            color: var(--text-secondary);
-            max-width: 580px;
-            margin: 0 auto 26px;
-            font-size: 16px;
-            position: relative;
-        }
-
-        .premium .perks {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 32px;
-            position: relative;
-        }
-
-        .perk-pill {
-            background: rgba(241,196,15,0.08);
-            color: var(--primary-gold);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 13.5px;
-            font-weight: 500;
-            border: 1px solid rgba(241,196,15,0.18);
-        }
-
-        .premium .small {
-            margin-top: 24px;
-            color: var(--text-tertiary);
-            font-size: 12.5px;
-            position: relative;
-        }
-        .premium .small a { color: var(--primary-green); }
-
-        @media (max-width: 700px) {
-            .premium { padding: 40px 26px; }
-            .premium h3 { font-size: 26px; }
-        }
-
-        /* ===== Final CTA ===== */
-        .cta-block {
-            text-align: center;
-            padding: 90px 0;
-        }
-
-        .cta-block h2 {
-            font-family: 'Georgia', serif;
-            font-size: 40px;
-            color: var(--primary-gold);
-            margin-bottom: 14px;
-        }
-
-        .cta-block p {
-            color: var(--text-secondary);
-            font-size: 17px;
-            margin-bottom: 32px;
-        }
-
-        /* ===== Footer ===== */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 50px 0 30px;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 14px;
-        }
-
-        footer .links {
-            margin-bottom: 18px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 22px;
-        }
-
-        footer .links a {
-            color: var(--text-secondary);
-            transition: color .15s;
-        }
-        footer .links a:hover { color: var(--primary-gold); }
-
-        footer .small {
-            color: var(--text-tertiary);
-            font-size: 12.5px;
-            margin-top: 8px;
-            line-height: 1.7;
-        }
+        footer { border-top: 1px solid var(--border); padding: 56px 0 36px; text-align: center; color: var(--text-50); font-size: 14px; background: var(--bg-elevated); }
+        footer .brand-row { display: flex; justify-content: center; margin-bottom: 22px; }
+        footer .links { margin-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+        footer .links a { color: var(--text-50); transition: color .15s; }
+        footer .links a:hover { color: var(--gold); }
+        footer .small { color: var(--text-30); font-size: 12.5px; margin-top: 12px; line-height: 1.75; }
     </style>
 </head>
 <body>
     <nav>
         <div class="container row">
-            <a href="index.html" class="logo">Sure</a>
+            <a href="index.html" class="brand">
+                <span class="brand-mark">☾</span>
+                <span class="brand-name">Sure</span>
+            </a>
             <div class="links">
                 <a href="#features">Features</a>
                 <a href="#premium">Premium</a>
-                <a href="about.html">About</a>
                 <a href="feedback.html">Feedback</a>
             </div>
         </div>
@@ -484,9 +132,7 @@
             <h1>Sure</h1>
             <p class="tagline">A beautiful companion for prayer times, the Qur'an, and the quiet moments in between.</p>
             <div class="cta-row">
-                <a href="https://apps.apple.com/app/id6760652324" class="btn-primary" target="_blank" rel="noopener">
-                    <span>Download on the App Store</span>
-                </a>
+                <a href="https://apps.apple.com/app/id6760652324" class="btn-primary" target="_blank" rel="noopener">Download on the App Store</a>
                 <a href="#features" class="btn-secondary">See what's inside</a>
             </div>
             <p class="meta">Free with optional Premium · iPhone &amp; iPad · Apple Watch · Widgets</p>
@@ -496,51 +142,26 @@
     <section id="features">
         <div class="container">
             <div class="section-header">
-                <span class="section-eyebrow">What Sure offers</span>
+                <span class="eyebrow">What Sure offers</span>
                 <h2>Everything you need, calmly designed</h2>
                 <p>Six core companions to support your daily Islamic practice — without the noise.</p>
             </div>
-
             <div class="features-grid">
-                <div class="feature-card">
-                    <div class="ic">🕌</div>
-                    <h3>Accurate prayer times</h3>
-                    <p>Diyanet-method calculations with reliable fallbacks. Pre-prayer notifications you can fine-tune by minute.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="ic">📖</div>
-                    <h3>Full Qur'an</h3>
-                    <p>All 6,236 verses in Arabic with Turkish &amp; English translations and transliteration. Search, like, save.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="ic">🧭</div>
-                    <h3>Qibla compass</h3>
-                    <p>Reliable direction to Kaaba using your device's sensors. Quiet, beautiful, and to-the-point.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="ic">🌙</div>
-                    <h3>Cards &amp; sharing</h3>
-                    <p>Create elegant Friday and holy night cards from a curated library of thousands of messages. Share in seconds.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="ic">🔔</div>
-                    <h3>Gentle reminders</h3>
-                    <p>Adhan, daily verse, Friday reflection, and holy night greetings — all opt-in, all respectful.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="ic">⌚</div>
-                    <h3>Watch &amp; widgets</h3>
-                    <p>Glance at the next prayer from your wrist or home screen. Lock-screen verses keep meaning close.</p>
-                </div>
+                <div class="feature-card"><div class="ic">🕌</div><h3>Accurate prayer times</h3><p>Diyanet-method calculations with reliable fallbacks. Pre-prayer notifications you can fine-tune by minute.</p></div>
+                <div class="feature-card"><div class="ic">📖</div><h3>Full Qur'an</h3><p>All 6,236 verses in Arabic with Turkish &amp; English translations and transliteration. Search, like, save.</p></div>
+                <div class="feature-card"><div class="ic">🧭</div><h3>Qibla compass</h3><p>Reliable direction to Kaaba using your device's sensors. Quiet, beautiful, and to-the-point.</p></div>
+                <div class="feature-card"><div class="ic">🌙</div><h3>Cards &amp; sharing</h3><p>Create elegant Friday and holy night cards from a curated library of thousands of messages. Share in seconds.</p></div>
+                <div class="feature-card"><div class="ic">🔔</div><h3>Gentle reminders</h3><p>Adhan, daily verse, Friday reflection, and holy night greetings — all opt-in, all respectful.</p></div>
+                <div class="feature-card"><div class="ic">⌚</div><h3>Watch &amp; widgets</h3><p>Glance at the next prayer from your wrist or home screen. Lock-screen verses keep meaning close.</p></div>
             </div>
         </div>
     </section>
 
-    <section style="background: var(--dark-bg-2);">
+    <section style="background: var(--bg-elevated);">
         <div class="container">
             <div class="story">
                 <div class="story-text">
-                    <p class="eyebrow">Prayer times</p>
+                    <span class="eyebrow">Prayer times</span>
                     <h3>Right time, right place, right method.</h3>
                     <p>Sure calculates prayer times using the Diyanet method by default, with the same calculation method available via the Aladhan API as a reliable fallback. So you always get times that match what your local mosque follows.</p>
                     <ul>
@@ -559,7 +180,7 @@
         <div class="container">
             <div class="story reverse">
                 <div class="story-text">
-                    <p class="eyebrow">The Qur'an</p>
+                    <span class="eyebrow">The Qur'an</span>
                     <h3>The whole Qur'an in your pocket.</h3>
                     <p>All 114 surahs and 6,236 verses, with Arabic script, Turkish and English translations, and transliteration to help reading. Save verses you love, share elegant cards with friends and family, and discover a daily verse handpicked for reflection.</p>
                     <ul>
@@ -574,11 +195,11 @@
         </div>
     </section>
 
-    <section style="background: var(--dark-bg-2);">
+    <section style="background: var(--bg-elevated);">
         <div class="container">
             <div class="story">
                 <div class="story-text">
-                    <p class="eyebrow">Cards &amp; messages</p>
+                    <span class="eyebrow">Cards &amp; messages</span>
                     <h3>Beautifully sharable, religiously thoughtful.</h3>
                     <p>Sure ships with thousands of original Turkish messages across Friday, the two Eids, Laylat al-Qadr, the four kandils (Mirac, Berat, Regaib, Mevlid), and the start of Ramadan — each themed to the occasion. Pick a background, share a card, brighten a day.</p>
                     <ul>
@@ -597,21 +218,16 @@
         <div class="container">
             <div class="premium">
                 <div class="crown">👑</div>
-                <h3>Premium — when you want the full experience</h3>
-                <p>Sure is free for everyone. Premium unlocks adhan playback, unlimited card creation, and access to the entire Qur'an verse picker, and helps a small independent team keep the app respectful and ad-free.</p>
+                <h3>Premium — the full Sure</h3>
+                <p>Sure is free for everyone. Premium unlocks adhan playback, unlimited card creation, access to the entire Qur'an picker, and helps a small independent team keep the app respectful and ad-free.</p>
                 <div class="perks">
                     <div class="perk-pill">🔊 Adhan voice</div>
                     <div class="perk-pill">♾️ Unlimited cards</div>
                     <div class="perk-pill">📜 All 6,236 verses in picker</div>
                     <div class="perk-pill">⭐ Priority support</div>
                 </div>
-                <a href="https://apps.apple.com/app/id6760652324" target="_blank" rel="noopener" class="btn-primary">
-                    Try Premium in the App
-                </a>
-                <p class="small">
-                    Monthly &amp; yearly auto-renewable subscriptions. Cancel anytime in your Apple ID settings.<br>
-                    See <a href="terms.html">Terms of Service</a>, <a href="eula.html">EULA</a>, and <a href="privacy.html">Privacy Policy</a>.
-                </p>
+                <a href="https://apps.apple.com/app/id6760652324" target="_blank" rel="noopener" class="btn-primary">Try Premium in the App</a>
+                <p class="small">Monthly &amp; yearly auto-renewable subscriptions. Cancel anytime in your Apple ID settings.<br>See <a href="terms.html">Terms of Service</a>, <a href="eula.html">EULA</a>, and <a href="privacy.html">Privacy Policy</a>.</p>
             </div>
         </div>
     </section>
@@ -620,25 +236,27 @@
         <div class="container">
             <h2>Quiet, considered, with you.</h2>
             <p>Get Sure on iPhone, iPad, and Apple Watch.</p>
-            <a href="https://apps.apple.com/app/id6760652324" class="btn-primary" target="_blank" rel="noopener">
-                Open in the App Store
-            </a>
+            <a href="https://apps.apple.com/app/id6760652324" class="btn-primary" target="_blank" rel="noopener">Open in the App Store</a>
         </div>
     </section>
 
     <footer>
         <div class="container">
+            <div class="brand-row">
+                <a href="index.html" class="brand">
+                    <span class="brand-mark">☾</span>
+                    <span class="brand-name">Sure</span>
+                </a>
+            </div>
             <div class="links">
                 <a href="index.html">Home</a>
-                <a href="about.html">About</a>
                 <a href="privacy.html">Privacy Policy</a>
                 <a href="terms.html">Terms of Service</a>
                 <a href="eula.html">EULA</a>
                 <a href="feedback.html">Feedback</a>
             </div>
             <p>© 2026 AEA Software</p>
-            <p class="small">© 2026 AEA YAZILIM E-TİCARET AMBALAJ PAZARLAMA LİMİTED ŞİRKETİ. All rights reserved.<br>
-            Sure is an independent Islamic companion app. Qur'anic text is in the public domain.</p>
+            <p class="small">© 2026 AEA YAZILIM E-TİCARET AMBALAJ PAZARLAMA LİMİTED ŞİRKETİ. All rights reserved.<br>Sure is an independent Islamic companion app. Qur'anic text is in the public domain.</p>
         </div>
     </footer>
 </body>

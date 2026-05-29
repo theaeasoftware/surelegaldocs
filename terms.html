@@ -3,261 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service - Sure</title>
+    <title>Terms of Service — Sure</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-gold: #f1c40f;
-            --dark-bg: #0a0a12;
-            --card-bg: #1e1e2e;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
+            --bg-base: #07070d; --bg-elevated: #0f0f1a; --bg-card: #14142a; --bg-card-2: #1c1c33;
+            --gold: #f0b73b; --gold-bright: #ffc94d; --green: #34d27a; --green-deep: #22a866;
+            --text-100: #ffffff; --text-70: #c8c8d4; --text-50: #8b8b9c; --text-30: #5a5a6d;
+            --border: #1a1a2a;
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--sans); background: var(--bg-base); color: var(--text-100); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        .brand { display: inline-flex; align-items: center; gap: 10px; transition: opacity .2s; }
+        .brand:hover { opacity: 0.85; }
+        .brand-mark { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--bg-base); border-radius: 9px; font-size: 19px; font-weight: 600; box-shadow: 0 6px 18px rgba(240,183,59,0.32); }
+        .brand-name { font-family: var(--serif); font-weight: 600; font-size: 24px; color: var(--gold); letter-spacing: 0.01em; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--dark-bg);
-            color: var(--text-primary);
-            line-height: 1.8;
-        }
+        nav { position: sticky; top: 0; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); background: rgba(7,7,13,0.78); border-bottom: 1px solid var(--border); padding: 14px 0; z-index: 100; }
+        nav .row { display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        nav .links a { margin-left: 22px; color: var(--text-70); font-size: 14px; font-weight: 500; transition: color .2s; }
+        nav .links a:hover { color: var(--gold); }
+        @media (max-width: 700px) { nav .links { display: none; } }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        .page-hero { position: relative; padding: 80px 0 50px; text-align: center; overflow: hidden; }
+        .page-hero::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(240,183,59,0.10), transparent 55%); pointer-events: none; }
+        .page-hero h1 { font-family: var(--serif); font-weight: 600; font-size: 48px; color: var(--gold); margin-bottom: 10px; letter-spacing: -0.02em; position: relative; }
+        .page-hero .subtitle { color: var(--text-50); font-size: 14px; position: relative; }
 
-        header {
-            padding: 20px 0;
-            border-bottom: 1px solid #1a1a2e;
-        }
+        main { padding-bottom: 80px; }
 
-        .logo {
-            font-family: 'Georgia', serif;
-            font-size: 28px;
-            color: var(--primary-gold);
-            text-decoration: none;
-        }
+        .doc { background: linear-gradient(160deg, var(--bg-card), var(--bg-card-2)); padding: 50px 48px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.04); box-shadow: 0 30px 80px -30px rgba(0,0,0,0.6); margin-bottom: 30px; }
+        .doc h2 { font-family: var(--serif); color: var(--gold); font-size: 26px; font-weight: 600; margin-top: 36px; margin-bottom: 14px; letter-spacing: -0.01em; }
+        .doc h2:first-of-type { margin-top: 0; }
+        .doc h3 { color: var(--green); font-size: 17px; font-weight: 600; margin-top: 22px; margin-bottom: 10px; }
+        .doc p { color: var(--text-70); margin-bottom: 14px; font-size: 15.5px; line-height: 1.78; }
+        .doc ul { color: var(--text-70); margin-left: 22px; margin-bottom: 14px; font-size: 15.5px; }
+        .doc ul li { margin-bottom: 6px; line-height: 1.7; }
+        .doc strong { color: var(--text-100); }
+        .doc a { color: var(--green); }
+        .doc a:hover { text-decoration: underline; }
 
-        main {
-            padding: 60px 0;
-        }
+        .highlight-box { background: rgba(52,210,122,0.08); border-left: 3px solid var(--green); padding: 16px 20px; margin: 20px 0; border-radius: 8px; }
+        .highlight-box p { margin: 0 !important; color: var(--text-100); font-size: 15px; }
+        .warning-box { background: rgba(240,183,59,0.08); border-left: 3px solid var(--gold); padding: 16px 20px; margin: 20px 0; border-radius: 8px; }
+        .warning-box p { margin: 0 !important; font-size: 15px; }
 
-        h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
-            color: var(--primary-gold);
-        }
+        
 
-        .last-updated {
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            font-size: 14px;
-        }
+        footer { border-top: 1px solid var(--border); padding: 50px 0 32px; text-align: center; color: var(--text-50); font-size: 14px; background: var(--bg-elevated); }
+        footer .brand-row { display: flex; justify-content: center; margin-bottom: 20px; }
+        footer .links { margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+        footer .links a { color: var(--text-50); transition: color .15s; }
+        footer .links a:hover { color: var(--gold); }
+        footer .small { color: var(--text-30); font-size: 12.5px; margin-top: 10px; line-height: 1.75; }
 
-        h2 {
-            font-size: 24px;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            color: var(--primary-gold);
-        }
-
-        h3 {
-            font-size: 18px;
-            margin-top: 25px;
-            margin-bottom: 15px;
-        }
-
-        p {
-            margin-bottom: 15px;
-            color: var(--text-secondary);
-        }
-
-        ul {
-            margin-bottom: 15px;
-            padding-left: 25px;
-        }
-
-        li {
-            margin-bottom: 8px;
-            color: var(--text-secondary);
-        }
-
-        .highlight-box {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            margin: 25px 0;
-            border-left: 4px solid var(--primary-gold);
-        }
-
-        .warning-box {
-            background: #2a1a1a;
-            padding: 20px;
-            border-radius: 12px;
-            margin: 25px 0;
-            border-left: 4px solid #e74c3c;
-        }
-
-        footer {
-            border-top: 1px solid #1a1a2e;
-            padding: 30px 0;
-            text-align: center;
-        }
-
-        footer p {
-            font-size: 14px;
-        }
-
-        footer a {
-            color: var(--primary-gold);
-            text-decoration: none;
-        }
-
-        a {
-            color: var(--primary-gold);
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 28px;
-            }
-            h2 {
-                font-size: 20px;
-            }
+        @media (max-width: 700px) {
+            .page-hero { padding: 60px 0 36px; }
+            .page-hero h1 { font-size: 34px; }
+            .doc { padding: 30px 24px; }
+            .doc h2 { font-size: 21px; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <a href="index.html" class="logo">Sure</a>
+    <nav>
+        <div class="row">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">☾</span>
+                <span class="brand-name">Sure</span>
+            </a>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="eula.html">EULA</a>
+                <a href="feedback.html">Feedback</a>
+            </div>
         </div>
-    </header>
+    </nav>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1>Terms of Service</h1>
+            <p class="subtitle">Last updated: May 2026</p>
+        </div>
+    </div>
 
     <main>
         <div class="container">
-            <h1>Terms of Service</h1>
-            <p class="last-updated">Last Updated: April 2026</p>
+            <div class="doc">
+                <div class="highlight-box">
+                    <p><strong>Summary:</strong> By using Sure, you agree to use the app responsibly for its intended purpose of assisting with Islamic practices. Prayer times are calculated mathematically and may vary slightly from local mosque times.</p>
+                </div>
 
-            <div class="highlight-box">
-                <p style="margin: 0; color: var(--text-primary);">
-                    <strong>Summary:</strong> By using Sure, you agree to use the app responsibly for its intended purpose of assisting with Islamic practices. Prayer times are calculated mathematically and may vary slightly from local mosque times.
-                </p>
+                <h2>1. Acceptance of Terms</h2>
+                <p>By downloading, installing, or using the Sure application ("App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the App.</p>
+
+                <h2>2. Description of Service</h2>
+                <p>Sure provides the following services:</p>
+                <ul>
+                    <li>Islamic prayer times based on your location</li>
+                    <li>Qibla direction finder</li>
+                    <li>Qur'an verses with translations and transliteration</li>
+                    <li>Prayer and holy night notifications</li>
+                    <li>Friday and holy night greeting cards</li>
+                    <li>Apple Watch companion and home/lock screen widgets</li>
+                </ul>
+
+                <h2>3. User Responsibilities</h2>
+
+                <h3>3.1 You agree to:</h3>
+                <ul>
+                    <li>Use the App only for lawful purposes</li>
+                    <li>Not attempt to modify, hack, or reverse engineer the App</li>
+                    <li>Not use the App to distribute harmful content</li>
+                    <li>Provide accurate location information for proper functionality</li>
+                </ul>
+
+                <h3>3.2 You understand that:</h3>
+                <ul>
+                    <li>Prayer times are calculated mathematically and may vary slightly from local mosque times</li>
+                    <li>The Qibla compass requires device sensors and may need calibration</li>
+                    <li>Internet connection may be required for certain features</li>
+                </ul>
+
+                <h2>4. Intellectual Property</h2>
+
+                <h3>4.1 App Ownership</h3>
+                <p>The App, including its content, features, and functionality, is owned by AEA Software and is protected by copyright, trademark, and other intellectual property laws.</p>
+
+                <h3>4.2 Qur'anic Content</h3>
+                <p>Qur'anic content is in the public domain. Translations are used with appropriate permissions or are in the public domain.</p>
+
+                <h2>5. Subscriptions and Payments</h2>
+
+                <h3>5.1 Premium Features</h3>
+                <p>Some features require a paid subscription. Premium subscriptions are handled through Apple's App Store.</p>
+
+                <h3>5.2 Billing</h3>
+                <ul>
+                    <li>Subscriptions auto-renew unless cancelled 24 hours before the end of the current period</li>
+                    <li>Payment is charged to your Apple ID account</li>
+                    <li>You can manage subscriptions in your App Store account settings</li>
+                </ul>
+
+                <h3>5.3 Refunds</h3>
+                <p>Refund requests are handled by Apple according to their refund policy. We cannot process refunds directly.</p>
+
+                <h2>6. Disclaimer of Warranties</h2>
+                <div class="warning-box">
+                    <p style="color: var(--gold-bright);"><strong>THE APP IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND.</strong></p>
+                </div>
+                <p>We do not guarantee:</p>
+                <ul>
+                    <li>Uninterrupted or error-free operation</li>
+                    <li>Accuracy of prayer times to the second</li>
+                    <li>Qibla direction accuracy in all conditions</li>
+                    <li>Availability of all features at all times</li>
+                </ul>
+
+                <h2>7. Limitation of Liability</h2>
+                <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OF THE APP.</p>
+
+                <h2>8. Religious Disclaimer</h2>
+                <div class="highlight-box">
+                    <p><strong>Important:</strong> While we strive for accuracy, Sure is a tool to assist with prayer times and should not replace consultation with local religious authorities for matters of Islamic jurisprudence (fiqh). Different Islamic schools of thought may have varying opinions on prayer time calculations.</p>
+                </div>
+
+                <h2>9. Modifications to the App</h2>
+                <p>We reserve the right to modify, suspend, or discontinue any part of the App at any time without prior notice. We may also update these Terms periodically.</p>
+
+                <h2>10. Termination</h2>
+                <p>We may terminate or suspend your access to the App at any time, without prior notice, for conduct that we believe violates these Terms or is harmful to other users or us.</p>
+
+                <h2>11. Governing Law</h2>
+                <p>These Terms shall be governed by and construed in accordance with the laws of the Republic of Turkey, without regard to its conflict of law provisions.</p>
+
+                <h2>12. Severability</h2>
+                <p>If any provision of these Terms is found to be unenforceable, the remaining provisions will continue to be valid and enforceable.</p>
+
+                <h2>13. Contact Information</h2>
+                <p>For questions about these Terms, please contact us at:</p>
+                <div class="highlight-box">
+                    <p><strong>Email:</strong> <a href="mailto:support@aeasoftware.com">support@aeasoftware.com</a><br>
+                    <strong>Website:</strong> <a href="index.html">sureapp</a></p>
+                </div>
+
+                <p style="margin-top: 30px;">By using Sure, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</p>
             </div>
-
-            <h2>1. Acceptance of Terms</h2>
-            <p>By downloading, installing, or using the Sure application ("App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the App.</p>
-
-            <h2>2. Description of Service</h2>
-            <p>Sure provides the following services:</p>
-            <ul>
-                <li>Islamic prayer times based on your location</li>
-                <li>Qibla direction finder</li>
-                <li>Quran verses with translations</li>
-                <li>Prayer notifications</li>
-                <li>Friday messages</li>
-            </ul>
-
-            <h2>3. User Responsibilities</h2>
-
-            <h3>3.1 You agree to:</h3>
-            <ul>
-                <li>Use the App only for lawful purposes</li>
-                <li>Not attempt to modify, hack, or reverse engineer the App</li>
-                <li>Not use the App to distribute harmful content</li>
-                <li>Provide accurate location information for proper functionality</li>
-            </ul>
-
-            <h3>3.2 You understand that:</h3>
-            <ul>
-                <li>Prayer times are calculated mathematically and may vary slightly from local mosque times</li>
-                <li>The Qibla compass requires device sensors and may need calibration</li>
-                <li>Internet connection may be required for certain features</li>
-            </ul>
-
-            <h2>4. Intellectual Property</h2>
-
-            <h3>4.1 App Ownership</h3>
-            <p>The App, including its content, features, and functionality, is owned by Sure and is protected by copyright, trademark, and other intellectual property laws.</p>
-
-            <h3>4.2 Quranic Content</h3>
-            <p>Quranic content is in the public domain. Translations are used with appropriate permissions or are in the public domain.</p>
-
-            <h2>5. Subscriptions and Payments</h2>
-
-            <h3>5.1 Premium Features</h3>
-            <p>Some features require a paid subscription. Premium subscriptions are handled through Apple's App Store.</p>
-
-            <h3>5.2 Billing</h3>
-            <ul>
-                <li>Subscriptions auto-renew unless cancelled 24 hours before the end of the current period</li>
-                <li>Payment is charged to your Apple ID account</li>
-                <li>You can manage subscriptions in your App Store account settings</li>
-            </ul>
-
-            <h3>5.3 Refunds</h3>
-            <p>Refund requests are handled by Apple according to their refund policy. We cannot process refunds directly.</p>
-
-            <h2>6. Disclaimer of Warranties</h2>
-            <div class="warning-box">
-                <p style="margin: 0; color: #e74c3c;">
-                    <strong>THE APP IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND.</strong>
-                </p>
-            </div>
-            <p>We do not guarantee:</p>
-            <ul>
-                <li>Uninterrupted or error-free operation</li>
-                <li>Accuracy of prayer times to the second</li>
-                <li>Qibla direction accuracy in all conditions</li>
-                <li>Availability of all features at all times</li>
-            </ul>
-
-            <h2>7. Limitation of Liability</h2>
-            <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OF THE APP.</p>
-
-            <h2>8. Religious Disclaimer</h2>
-            <div class="highlight-box">
-                <p style="margin: 0; color: var(--text-primary);">
-                    <strong>Important:</strong> While we strive for accuracy, Sure is a tool to assist with prayer times and should not replace consultation with local religious authorities for matters of Islamic jurisprudence (fiqh). Different Islamic schools of thought may have varying opinions on prayer time calculations.
-                </p>
-            </div>
-
-            <h2>9. Modifications to the App</h2>
-            <p>We reserve the right to modify, suspend, or discontinue any part of the App at any time without prior notice. We may also update these Terms periodically.</p>
-
-            <h2>10. Termination</h2>
-            <p>We may terminate or suspend your access to the App at any time, without prior notice, for conduct that we believe violates these Terms or is harmful to other users or us.</p>
-
-            <h2>11. Governing Law</h2>
-            <p>These Terms shall be governed by and construed in accordance with the laws of the Republic of Turkey, without regard to its conflict of law provisions.</p>
-
-            <h2>12. Severability</h2>
-            <p>If any provision of these Terms is found to be unenforceable, the remaining provisions will continue to be valid and enforceable.</p>
-
-            <h2>13. Contact Information</h2>
-            <p>For questions about these Terms, please contact us at:</p>
-            <div class="highlight-box">
-                <p style="margin: 0;">
-                    <strong>Email:</strong> <a href="mailto:support@aeasoftware.com">support@aeasoftware.com</a><br>
-                    <strong>Website:</strong> <a href="index.html">www.sureapp.com</a>
-                </p>
-            </div>
-
-            <p style="margin-top: 40px;">By using Sure, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</p>
         </div>
     </main>
 
     <footer>
         <div class="container">
-            <p>© 2026 AEA Software All rights reserved. | <a href="index.html">Home</a> | <a href="privacy.html">Privacy Policy</a> | <a href="eula.html">EULA</a></p>
+            <div class="brand-row">
+                <a href="index.html" class="brand">
+                    <span class="brand-mark">☾</span>
+                    <span class="brand-name">Sure</span>
+                </a>
+            </div>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="eula.html">EULA</a>
+                <a href="feedback.html">Feedback</a>
+            </div>
+            <p>© 2026 AEA Software</p>
+            <p class="small">© 2026 AEA YAZILIM E-TİCARET AMBALAJ PAZARLAMA LİMİTED ŞİRKETİ. All rights reserved.</p>
         </div>
     </footer>
 </body>
